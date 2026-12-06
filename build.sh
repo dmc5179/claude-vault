@@ -4,13 +4,13 @@
 # Usage:
 #   ./build.sh                       # build with defaults
 #   ./build.sh --no-cache            # force full rebuild
-#   CLAUDE_VAULT_VERSION=v0.3.0 ./build.sh  # pin to a release tag
+#   CLAUDE_VAULT_VERSION=v0.9.2 ./build.sh  # build a different upstream tag
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-IMAGE_NAME="${IMAGE_NAME:-localhost/claude-vault}"
+IMAGE_NAME="${IMAGE_NAME:-quay.io/danclark/claude-vault}"  # must match Image= in the quadlet
 IMAGE_TAG="${IMAGE_TAG:-latest}"
-CLAUDE_VAULT_VERSION="${CLAUDE_VAULT_VERSION:-main}"
+CLAUDE_VAULT_VERSION="${CLAUDE_VAULT_VERSION:-v0.9.1}"  # upstream tag; bump deliberately and test
 
 echo "Building ${IMAGE_NAME}:${IMAGE_TAG} (claude-vault@${CLAUDE_VAULT_VERSION})"
 echo "  Base: UBI 9 (ubi:latest builder, ubi-minimal:latest runtime)"

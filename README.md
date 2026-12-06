@@ -16,16 +16,21 @@ podman run --rm \
     -v ~/.claude-vault:/data/vault:z \
     quay.io/danclark/claude-vault:latest init
 podman run --rm \
-    -v ~/.claude:/data/claude:ro,z \
+    -v ~/.claude/projects:/data/claude/projects:ro,z \
     -v ~/.claude-vault:/data/vault:z \
     quay.io/danclark/claude-vault:latest sync /data/claude
+
+# Register the path the watcher syncs (persisted in the vault)
+podman run --rm \
+    -v ~/.claude-vault:/data/vault:z \
+    quay.io/danclark/claude-vault:latest watch-add /data/claude --source code
 
 # Enable continuous syncing via Quadlet
 mkdir -p ~/.config/containers/systemd/
 cp quadlets/claude-vault-watch.container  ~/.config/containers/systemd/
 cp quadlets/claude-vault-resume.service   ~/.config/systemd/user/
 systemctl --user daemon-reload
-systemctl --user start claude-vault-watch-container
+systemctl --user start claude-vault-watch
 systemctl --user enable --now claude-vault-resume
 ```
 

@@ -28,7 +28,10 @@ After=network-online.target
 
 [Container]
 Image=quay.io/danclark/claude-vault:latest
-Volume=%h/.claude:/data/claude:ro,z
+# Mount only the transcripts. :z gives the mounted files a shared SELinux
+# label (container_file_t), so mounting all of ~/.claude would also label
+# .credentials.json and settings.json (hooks). See docs/03, "SELinux".
+Volume=%h/.claude/projects:/data/claude/projects:ro,z
 Volume=%h/.claude-vault:/data/vault:z
 # Paths come from the persisted watch list (claude-vault watch-add),
 # not a positional argument -- passing one exits 2.
@@ -36,6 +39,8 @@ Exec=watch
 AutoUpdate=local
 
 [Service]
+# Remove a stale PID file left by an unclean stop (crash, kill, suspend).
+ExecStartPre=-/usr/bin/rm -f %h/.claude-vault/.claude-vault/watch.pid
 Restart=always
 RestartSec=15
 TimeoutStartSec=30

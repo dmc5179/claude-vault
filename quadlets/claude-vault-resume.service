@@ -1,4 +1,4 @@
-# Restart claude-vault-watch-container after resume from suspend.
+# Restart claude-vault-watch after resume from suspend.
 #
 # systemd's sleep.target is system-level only — user services can't
 # bind to it directly. This service monitors D-Bus for logind's
@@ -12,7 +12,7 @@
 
 [Unit]
 Description=Restart claude-vault watcher on resume from suspend
-After=claude-vault-watch-container.service
+After=claude-vault-watch.service
 
 [Service]
 Type=simple
@@ -23,7 +23,7 @@ ExecStart=/bin/bash -c '\
     while read -r line; do \
         if echo "$line" | grep -q "PrepareForSleep.*false"; then \
             sleep 2; \
-            systemctl --user restart claude-vault-watch-container.service 2>/dev/null || true; \
+            systemctl --user restart claude-vault-watch.service 2>/dev/null || true; \
         fi; \
     done'
 Restart=always

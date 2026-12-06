@@ -12,7 +12,8 @@
 # Modes (passed as CMD arguments):
 #   init              — initialize vault directory structure
 #   sync <path>       — one-shot import of Claude CLI session history
-#   watch <path>      — continuous file watcher for real-time syncing
+#   watch-add <path>  — add a path to the persisted watch list
+#   watch             — continuous file watcher over the watch list
 #   search <query>    — FTS5 keyword search across archived sessions
 
 FROM registry.access.redhat.com/ubi9/ubi:latest AS builder
@@ -23,7 +24,7 @@ RUN dnf --disableplugin=subscription-manager \
         sqlite sqlite-devel gcc git && \
     dnf clean all
 
-ARG CLAUDE_VAULT_VERSION=main
+ARG CLAUDE_VAULT_VERSION=v0.9.1
 RUN git clone --depth 1 --branch "${CLAUDE_VAULT_VERSION}" \
     https://github.com/MarioPadilla/claude-vault.git /build/claude-vault
 
