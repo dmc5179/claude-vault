@@ -55,16 +55,6 @@ cd ~/.claude-vault
 ~/.claude-vault-src/venv/bin/claude-vault sync ~/.claude
 ```
 
-### Option: Standalone Python Fallback
-
-A standalone Python import script is provided at `import_sessions.py` in this directory. It reads `.jsonl` transcripts and writes sessions into a SQLite database that matches claude-vault's schema:
-
-```bash
-python3 import_sessions.py
-```
-
-This is useful when the full claude-vault installation is unavailable.
-
 ---
 
 ## 4. Automation and Continuous Ingestion

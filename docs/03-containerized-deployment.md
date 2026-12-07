@@ -89,14 +89,6 @@ podman run --rm \
     quay.io/danclark/claude-vault:latest search "your search term"
 ```
 
-### Standalone Python Fallback
-
-If the built-in sync fails, use the standalone Python script on the host:
-
-```bash
-python3 import_sessions.py
-```
-
 ---
 
 ## 3. Continuous Syncing with Quadlets

@@ -48,7 +48,6 @@ systemctl --user enable --now claude-vault-resume
 claude-vault/
 ├── Containerfile          # Multi-stage UBI 9 build (ubi:latest builder, ubi-minimal:latest runtime)
 ├── build.sh               # Podman build wrapper
-├── import_sessions.py     # Standalone Python fallback ingestion
 ├── docs/
 │   ├── 01-installation.md
 │   ├── 02-search-and-cli.md
@@ -61,3 +60,14 @@ claude-vault/
 ## Note on MCP
 
 The upstream claude-vault project does not currently include an MCP server. Search is available via the CLI or SQLite database directly. See [docs/02-search-and-cli.md](docs/02-search-and-cli.md) for details.
+
+## Licensing
+
+This repo, meaning the Containerfile, build script, quadlets and docs, is licensed under Apache-2.0 (see [LICENSE](LICENSE)).
+
+The container image also contains the upstream [claude-vault](https://github.com/MarioPadilla/claude-vault) application. Its author licenses it as `AGPL-3.0-or-later OR Commercial` (per its `pyproject.toml`), and the image distributes it under the AGPL. The build installs a pinned upstream release tag (`CLAUDE_VAULT_VERSION` in the Containerfile); the source for that tag is linked in the image's `io.github.mariopadilla.claude-vault.source` label:
+
+```bash
+podman image inspect quay.io/danclark/claude-vault:latest \
+    --format '{{index .Labels "org.opencontainers.image.version"}} {{index .Labels "io.github.mariopadilla.claude-vault.source"}}'
+```
